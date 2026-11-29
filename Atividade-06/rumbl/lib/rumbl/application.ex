@@ -9,7 +9,6 @@ defmodule Rumbl.Application do
   def start(_type, _args) do
     children = [
       RumblWeb.Telemetry,
-      Rumbl.Repo,
       {DNSCluster, query: Application.get_env(:rumbl, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: Rumbl.PubSub},
       # Start a worker by calling: Rumbl.Worker.start_link(arg)
