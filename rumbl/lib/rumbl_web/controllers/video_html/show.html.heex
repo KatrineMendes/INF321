@@ -1,0 +1,56 @@
+
+<Layouts.app flash={@flash}>
+  <div class="w-full">
+
+    <h1 class="mb-6 text-xl font-bold text-gray-900">
+      Detalhes do Vídeo
+    </h1>
+
+    <div class="space-y-4 text-sm">
+
+      <p class="text-gray-700">
+        <strong class="text-gray-900">ID:</strong>
+        {@video.id}
+      </p>
+
+      <p class="text-gray-700">
+        <strong class="text-gray-900">Título:</strong>
+        {@video.title}
+      </p>
+
+      <p class="text-gray-700">
+        <strong class="text-gray-900">URL:</strong>
+        <a
+          href={@video.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ml-1 break-all text-blue-700 underline hover:text-blue-900"
+        >
+          {@video.url}
+        </a>
+      </p>
+
+      <p>
+        <a
+          href={@video.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-blue-700 underline hover:text-blue-900"
+        >
+          Assistir vídeo
+        </a>
+      </p>
+
+    </div>
+
+    <div class="mt-8 border-t border-gray-200 pt-4">
+      <.link
+        navigate={~p"/videos"}
+        class="text-sm text-blue-700 underline hover:text-blue-900"
+      >
+        Voltar para a listagem
+      </.link>
+    </div>
+
+  </div>
+</Layouts.app>
