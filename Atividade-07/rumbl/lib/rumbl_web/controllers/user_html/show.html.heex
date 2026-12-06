@@ -1,0 +1,39 @@
+<Layouts.app flash={@flash}>
+  <div class="w-full">
+    <h1 class="mb-6 text-xl font-bold text-gray-900">Detalhes do Usuário</h1>
+
+    <div class="space-y-4 text-sm">
+      <p class="text-gray-700">
+        <strong class="text-gray-900">ID:</strong>
+        {@user.id}
+      </p>
+
+      <p class="text-gray-700">
+        <strong class="text-gray-900">Nome:</strong>
+        {@user.name}
+      </p>
+
+      <p class="text-gray-700">
+        <strong class="text-gray-900">Username:</strong>
+        {@user.username}
+      </p>
+    </div>
+
+    <div class="mt-8 flex gap-5 border-t border-gray-200 pt-4 text-sm">
+      <.link navigate={~p"/users/#{@user}/edit"} class="text-blue-700 underline hover:text-blue-900">
+        Editar
+      </.link>
+      <.link
+        href={~p"/users/#{@user}"}
+        method="delete"
+        data-confirm={"Tem certeza que deseja excluir #{@user.name}?"}
+        class="text-blue-700 underline hover:text-blue-900"
+      >
+        Excluir
+      </.link>
+      <.link navigate={~p"/users"} class="text-blue-700 underline hover:text-blue-900">
+        Voltar para a listagem
+      </.link>
+    </div>
+  </div>
+</Layouts.app>

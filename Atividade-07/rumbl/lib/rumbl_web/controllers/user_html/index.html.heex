@@ -1,0 +1,56 @@
+<Layouts.app flash={@flash}>
+  <div class="w-full">
+    <div class="mb-5 flex items-center justify-between">
+      <h1 class="text-xl font-bold text-gray-900">Listagem de Usuários</h1>
+
+      <.link
+        navigate={~p"/users/new"}
+        id="new-user-link"
+        class="text-sm text-blue-700 underline hover:text-blue-900"
+      >
+        Novo usuário
+      </.link>
+    </div>
+
+    <ul id="users-list" class="divide-y divide-gray-200 border-y border-gray-200">
+      <li
+        :for={user <- @users}
+        id={"user-#{user.id}"}
+        class="flex items-center justify-between px-3 py-3 hover:bg-gray-50"
+      >
+        <span class="text-gray-900">
+          <strong>{user.name}</strong>
+          <span class="text-gray-500">({user.id})</span>
+          <span class="ml-2 text-sm text-gray-500">@{user.username}</span>
+        </span>
+
+        <span class="flex gap-5 text-sm">
+          <.link
+            navigate={~p"/users/#{user}"}
+            class="text-blue-700 hover:text-blue-900"
+          >
+            Ver
+          </.link>
+          <.link
+            navigate={~p"/users/#{user}/edit"}
+            class="text-blue-700 hover:text-blue-900"
+          >
+            Editar
+          </.link>
+          <.link
+            href={~p"/users/#{user}"}
+            method="delete"
+            data-confirm={"Tem certeza que deseja excluir #{user.name}?"}
+            class="text-blue-700 hover:text-blue-900"
+          >
+            Excluir
+          </.link>
+        </span>
+      </li>
+    </ul>
+
+    <p :if={@users == []} class="mt-4 text-sm text-gray-500">
+      Nenhum usuário cadastrado.
+    </p>
+  </div>
+</Layouts.app>

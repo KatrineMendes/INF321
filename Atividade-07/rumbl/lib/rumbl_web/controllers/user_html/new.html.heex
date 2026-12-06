@@ -1,0 +1,7 @@
+<Layouts.app flash={@flash}>
+  <div class="w-full">
+    <h1 class="mb-6 text-xl font-bold text-gray-900">Novo Usuário</h1>
+
+    <.user_form form={@form} action={~p"/users"} submit_label="Criar usuário" />
+  </div>
+</Layouts.app>
