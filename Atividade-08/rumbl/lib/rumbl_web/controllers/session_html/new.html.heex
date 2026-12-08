@@ -1,0 +1,14 @@
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <div class="w-full">
+    <h1 class="mb-6 text-xl font-bold text-gray-900">Login</h1>
+
+    <.form for={@form} action={~p"/sessions"} id="login-form" class="max-w-md">
+      <.input field={@form[:username]} type="text" label="Username" />
+      <.input field={@form[:password]} type="password" label="Senha" value={nil} />
+
+      <div class="mt-4">
+        <.button variant="primary" id="login-submit">Log in</.button>
+      </div>
+    </.form>
+  </div>
+</Layouts.app>

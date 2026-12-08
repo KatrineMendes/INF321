@@ -1,0 +1,7 @@
+<Layouts.app flash={@flash} current_user={@current_user}>
+  <div class="w-full">
+    <h1 class="mb-6 text-xl font-bold text-gray-900">Editar Usuário</h1>
+
+    <.user_form form={@form} action={~p"/users/#{@user}"} submit_label="Salvar alterações" />
+  </div>
+</Layouts.app>
